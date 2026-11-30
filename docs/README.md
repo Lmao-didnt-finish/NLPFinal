@@ -11,6 +11,7 @@ Context pack for the team of agents building the app. Research date: **Nov 30, 2
 | [03-dataset.md](03-dataset.md) | Free public-domain corpus (inaugural addresses), licensing, section strategy |
 | [04-netlify-capabilities.md](04-netlify-capabilities.md) | Exactly what Netlify can and cannot run: build-time Python, Functions, Server, Pyodide |
 | [05-architecture-recommendation.md](05-architecture-recommendation.md) | Recommended architecture, JSON contract, repo layout, work packages, risks |
+| [expert-roster.md](expert-roster.md) | The 11 expert agents (incl. NLTK, spaCy, orchestrator, meta), one-line jobs, ownership map, shared-skills tables |
 
 ## Key findings (read these first)
 
