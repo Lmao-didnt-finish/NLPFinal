@@ -34,3 +34,7 @@ Context pack for the team of agents building the app. Research date: **Nov 30, 2
 
 ## Decisions needed from the team/instructor
 See "Open questions" at the bottom of [05-architecture-recommendation.md](05-architecture-recommendation.md). The most important is whether build-time NLP counts as "in the app" for grading.
+
+## Build status files
+- `agent-brains.md`: agent names, personalities, models.
+- `../CLAUDE.md`: team overview and rules. `../README.md`: architecture, deploy steps, verification status.

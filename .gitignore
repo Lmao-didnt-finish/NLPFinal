@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+data/nltk_data/
+data/raw/
+data/manifest.json
+site/data/
+site/nltk_data/
+site/py/

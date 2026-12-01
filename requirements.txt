@@ -1,0 +1,7 @@
+# NLTK pinned to the version Pyodide 314.0.8 ships (3.9.4) so build and browser behave alike.
+nltk==3.9.4
+# Range, not an exact pin: pip skips yanked releases for ranges (3.8.20 was yanked on PyPI on 21 Nov 2026).
+# Exact versions used are written to site/data/build_info.json on every build.
+spacy>=3.8.0,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+jsonschema>=4.0

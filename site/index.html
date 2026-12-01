@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech &amp; Lyrics Analyzer · NLTK + spaCy</title>
+<meta name="description" content="Analyze public-domain speeches with NLTK (vocabulary richness, sentiment by section) and spaCy (people, places, noun phrases).">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="brand">Speech &amp; Lyrics Analyzer</span>
+  <nav aria-label="Main">
+    <button type="button" data-tab="explore" aria-selected="true">Explore</button>
+    <button type="button" data-tab="live" aria-selected="false">Analyze your own text</button>
+    <a href="resources.html">Resources</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div id="explore">
+    <h1 id="title">Loading…</h1>
+    <p class="lede" id="meta"></p>
+    <p class="legend">Every panel is labelled by the library that produced it: <span class="badge nltk">NLTK</span> vocabulary, frequency, collocations, sentiment · <span class="badge spacy">spaCy</span> people, places, noun phrases, grammar.</p>
+    <div class="picker"><label for="picker">Text</label><select id="picker"></select></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="grid" id="nltk-panels"></div>
+    <div class="grid" id="spacy-panels"></div>
+    <section class="panel wide"><header><h2>Compare all texts</h2><span class="badge nltk">NLTK</span></header>
+      <p class="note">Each dot is one speech. Click a dot to open it.</p>
+      <div class="picker"><label for="metric">Show</label><select id="metric"><option value="mattr">MATTR (vocabulary richness)</option><option value="sentiment_overall">Mean VADER sentiment</option></select></div>
+      <div id="compare"></div></section>
+  </div>
+  <div id="live" hidden>
+    <h1>Analyze your own text</h1>
+    <p class="lede">This tab runs <strong>NLTK in your browser</strong> using Pyodide (Python compiled to WebAssembly). Nothing you type leaves your device.</p>
+    <p class="warn"><span class="badge nltk">NLTK only</span> spaCy cannot run in the browser, so people, places and noun phrases are available only for the curated speeches on the Explore tab, where spaCy ran at build time. The first analysis downloads the Python runtime and NLTK data; later ones are fast.</p>
+    <label for="user-text">Paste a speech, poem or lyrics (public domain, or your own)</label>
+    <textarea id="user-text">Friends and fellow citizens, we meet in a hard season, and yet I have never been more hopeful. We have known fear, and we have known loss, but we have also known courage. Let us not turn away from the work that waits for us. Together we will build a nation that is fair, and a future that is bright. The road is long and the night is dark, but the dawn will come to those who keep walking.</textarea>
+    <p><button class="btn" id="analyze" type="button">Load Python and analyze</button></p>
+    <p class="status" id="live-status" role="status"></p>
+    <div class="grid" id="live-results"></div>
+  </div>
+</main>
+<footer><div class="wrap">Built with NLTK and spaCy at deploy time on Netlify · <a href="resources.html">Resources and sources</a></div></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

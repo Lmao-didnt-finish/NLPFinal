@@ -1,0 +1,23 @@
+[build]
+  command = "pip install -r requirements.txt && python scripts/analyze.py"
+  publish = "site"
+
+  [build.environment]
+    PYTHON_VERSION = "3.12"
+    NLTK_DATA = "data/nltk_data"
+
+# Headers are global (not context-aware) in netlify.toml.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/nltk_data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/py/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
